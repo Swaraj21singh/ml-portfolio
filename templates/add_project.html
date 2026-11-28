@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Add Project — NeuralForge{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <span class="section-tag">NEW PROJECT</span>
+    <h1 class="page-title">Add ML Project</h1>
+    <p class="page-sub">Document your machine learning work.</p>
+</section>
+
+<section class="section">
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('add_project') }}" class="project-form">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Project Title *</label>
+                    <input type="text" name="title" required placeholder="e.g. Sentiment Analysis Engine">
+                </div>
+                <div class="form-group">
+                    <label>Icon (Emoji)</label>
+                    <input type="text" name="icon" value="🤖" placeholder="🤖" maxlength="4">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Description *</label>
+                <textarea name="description" required rows="4" placeholder="Describe what the model does, how it works, and key results..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category *</label>
+                    <input type="text" name="category" required placeholder="e.g. NLP, Computer Vision, Time Series">
+                </div>
+                <div class="form-group">
+                    <label>Model Accuracy</label>
+                    <input type="text" name="accuracy" placeholder="e.g. 94.2%">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tech Stack (comma-separated) *</label>
+                <input type="text" name="tech" required placeholder="Python, PyTorch, BERT, FastAPI">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>GitHub URL</label>
+                    <input type="url" name="github" placeholder="https://github.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Demo URL</label>
+                    <input type="url" name="demo" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" value="{{ now }}">
+                </div>
+                <div class="form-group form-check">
+                    <label class="check-label">
+                        <input type="checkbox" name="featured">
+                        <span class="check-custom"></span>
+                        Mark as Featured
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('projects') }}" class="btn-ghost">Cancel</a>
+                <button type="submit" class="btn-primary">Add Project →</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

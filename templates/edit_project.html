@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Edit Project — NeuralForge{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <span class="section-tag">EDIT PROJECT</span>
+    <h1 class="page-title">Edit Project</h1>
+    <a href="{{ url_for('project_detail', project_id=project.id) }}" class="back-link">← Back to Project</a>
+</section>
+
+<section class="section">
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('edit_project', project_id=project.id) }}" class="project-form">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Project Title *</label>
+                    <input type="text" name="title" required value="{{ project.title }}">
+                </div>
+                <div class="form-group">
+                    <label>Icon (Emoji)</label>
+                    <input type="text" name="icon" value="{{ project.icon }}" maxlength="4">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Description *</label>
+                <textarea name="description" required rows="4">{{ project.description }}</textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category *</label>
+                    <input type="text" name="category" required value="{{ project.category }}">
+                </div>
+                <div class="form-group">
+                    <label>Model Accuracy</label>
+                    <input type="text" name="accuracy" value="{{ project.accuracy }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Tech Stack (comma-separated)</label>
+                <input type="text" name="tech" value="{{ project.tech | join(', ') }}">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>GitHub URL</label>
+                    <input type="url" name="github" value="{{ project.github }}">
+                </div>
+                <div class="form-group">
+                    <label>Demo URL</label>
+                    <input type="url" name="demo" value="{{ project.demo }}">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" value="{{ project.date }}">
+                </div>
+                <div class="form-group form-check">
+                    <label class="check-label">
+                        <input type="checkbox" name="featured" {% if project.featured %}checked{% endif %}>
+                        <span class="check-custom"></span>
+                        Mark as Featured
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn-ghost">Cancel</a>
+                <button type="submit" class="btn-primary">Save Changes →</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

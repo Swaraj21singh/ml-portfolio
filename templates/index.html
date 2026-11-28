@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}NeuralForge — ML Research & Engineering{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-tag">Machine Learning Portfolio</div>
+    <h1 class="hero-title">
+        Building <span class="accent-text">Intelligent</span><br>
+        Systems That <span class="accent-text">Learn</span>
+    </h1>
+    <p class="hero-sub">A curated collection of ML models, research experiments, and production-grade AI systems across NLP, Computer Vision, and beyond.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('projects') }}" class="btn-primary">Explore Projects</a>
+        <a href="{{ url_for('add_project') }}" class="btn-ghost">+ Add Project</a>
+    </div>
+    <div class="hero-stats">
+        <div class="stat">
+            <span class="stat-num">{{ projects|length }}</span>
+            <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <span class="stat-num">{{ categories|length }}</span>
+            <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Iterations</span>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+    <div class="section-header">
+        <span class="section-tag">01 // DOMAINS</span>
+        <h2 class="section-title">ML Domains</h2>
+    </div>
+    <div class="category-grid">
+        {% set icons = {'NLP': '🧠', 'Computer Vision': '👁️', 'Time Series': '📈', 'Reinforcement Learning': '🎮', 'Generative AI': '✨', 'Classification': '🔮'} %}
+        {% for cat in categories %}
+        <a href="{{ url_for('projects', category=cat) }}" class="category-card">
+            <span class="cat-icon">{{ icons.get(cat, '🤖') }}</span>
+            <span class="cat-name">{{ cat }}</span>
+            <span class="cat-count">{{ projects | selectattr('category', 'equalto', cat) | list | length }} projects</span>
+        </a>
+        {% endfor %}
+        {% if not categories %}
+        <div class="empty-hint">Add your first project to see categories here.</div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Featured -->
+{% if featured %}
+<section class="section">
+    <div class="section-header">
+        <span class="section-tag">02 // FEATURED</span>
+        <h2 class="section-title">Featured Work</h2>
+    </div>
+    <div class="featured-grid">
+        {% for project in featured %}
+        <a href="{{ url_for('project_detail', project_id=project.id) }}" class="featured-card">
+            <div class="card-top">
+                <span class="card-icon">{{ project.icon }}</span>
+                <span class="card-category">{{ project.category }}</span>
+            </div>
+            <h3 class="card-title">{{ project.title }}</h3>
+            <p class="card-desc">{{ project.description[:120] }}...</p>
+            <div class="card-tech">
+                {% for tech in project.tech[:3] %}
+                <span class="tech-pill">{{ tech }}</span>
+                {% endfor %}
+            </div>
+            {% if project.accuracy %}
+            <div class="card-accuracy">
+                <span class="acc-label">Accuracy</span>
+                <span class="acc-value">{{ project.accuracy }}</span>
+            </div>
+            {% endif %}
+            <span class="card-arrow">→</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- All Projects Preview -->
+<section class="section">
+    <div class="section-header">
+        <span class="section-tag">03 // ALL PROJECTS</span>
+        <h2 class="section-title">All Projects</h2>
+        <a href="{{ url_for('projects') }}" class="see-all">View all →</a>
+    </div>
+    <div class="projects-list">
+        {% for project in projects %}
+        <a href="{{ url_for('project_detail', project_id=project.id) }}" class="project-row">
+            <span class="row-icon">{{ project.icon }}</span>
+            <div class="row-info">
+                <span class="row-title">{{ project.title }}</span>
+                <span class="row-category">{{ project.category }}</span>
+            </div>
+            <div class="row-tech">
+                {% for tech in project.tech[:2] %}
+                <span class="tech-pill-sm">{{ tech }}</span>
+                {% endfor %}
+            </div>
+            <span class="row-date">{{ project.date }}</span>
+            <span class="row-arrow">→</span>
+        </a>
+        {% else %}
+        <div class="empty-state">
+            <span class="empty-icon">🤖</span>
+            <h3>No projects yet</h3>
+            <p>Start building your ML portfolio</p>
+            <a href="{{ url_for('add_project') }}" class="btn-primary">Add First Project</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

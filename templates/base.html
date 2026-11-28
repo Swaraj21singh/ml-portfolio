@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NeuralForge — ML Portfolio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="grid-bg"></div>
+
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="nav-logo">
+            <span class="logo-bracket">[</span>NeuralForge<span class="logo-bracket">]</span>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+            <a href="{{ url_for('projects') }}" class="nav-link {% if request.endpoint in ['projects','project_detail'] %}active{% endif %}">Projects</a>
+            <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+            <a href="{{ url_for('add_project') }}" class="nav-cta">+ Add Project</a>
+        </div>
+        <button class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="{{ url_for('index') }}" onclick="toggleMenu()">Home</a>
+        <a href="{{ url_for('projects') }}" onclick="toggleMenu()">Projects</a>
+        <a href="{{ url_for('about') }}" onclick="toggleMenu()">About</a>
+        <a href="{{ url_for('add_project') }}" onclick="toggleMenu()">+ Add Project</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        {{ message }}
+                        <button onclick="this.parentElement.remove()">×</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-bracket">[</span>NeuralForge<span class="logo-bracket">]</span>
+                <p>Building intelligence, one model at a time.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{{ url_for('api_projects') }}" target="_blank">API</a>
+                <a href="{{ url_for('add_project') }}">Add Project</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 NeuralForge — ML Portfolio</span>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

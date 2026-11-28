@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}About — NeuralForge{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-tag">About This Portfolio</div>
+    <h1 class="hero-title">
+        A Space For<br>
+        <span class="accent-text">ML Experiments</span>
+    </h1>
+    <p class="hero-sub">NeuralForge is a personal ML portfolio platform to showcase, document, and share machine learning projects — from research experiments to production systems.</p>
+</section>
+
+<section class="section">
+    <div class="about-grid">
+        <div class="about-card">
+            <span class="about-icon">📂</span>
+            <h3>Organize</h3>
+            <p>Categorize projects by domain — NLP, Computer Vision, Time Series, and more. Filter and find what you need instantly.</p>
+        </div>
+        <div class="about-card">
+            <span class="about-icon">📊</span>
+            <h3>Document</h3>
+            <p>Record accuracy metrics, tech stack, GitHub links, and live demo URLs for every project in one place.</p>
+        </div>
+        <div class="about-card">
+            <span class="about-icon">🚀</span>
+            <h3>Showcase</h3>
+            <p>Feature your best work front and center. Share a professional portfolio with the world.</p>
+        </div>
+        <div class="about-card">
+            <span class="about-icon">🔌</span>
+            <h3>API Access</h3>
+            <p>All project data is accessible via a JSON API endpoint for integrations and external use.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <span class="section-tag">TECH STACK</span>
+        <h2 class="section-title">Built With</h2>
+    </div>
+    <div class="stack-list">
+        <div class="stack-item">
+            <span class="stack-num">01</span>
+            <span class="stack-name">Flask</span>
+            <span class="stack-desc">Python web framework</span>
+        </div>
+        <div class="stack-item">
+            <span class="stack-num">02</span>
+            <span class="stack-name">Jinja2</span>
+            <span class="stack-desc">HTML templating engine</span>
+        </div>
+        <div class="stack-item">
+            <span class="stack-num">03</span>
+            <span class="stack-name">JSON Storage</span>
+            <span class="stack-desc">Lightweight data persistence</span>
+        </div>
+        <div class="stack-item">
+            <span class="stack-num">04</span>
+            <span class="stack-name">Vanilla CSS/JS</span>
+            <span class="stack-desc">No heavy frontend frameworks</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

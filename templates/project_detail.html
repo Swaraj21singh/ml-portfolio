@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — NeuralForge{% endblock %}
+
+{% block content %}
+<section class="detail-hero">
+    <a href="{{ url_for('projects') }}" class="back-link">← Back to Projects</a>
+    <div class="detail-meta">
+        <span class="detail-icon">{{ project.icon }}</span>
+        <span class="detail-category">{{ project.category }}</span>
+        {% if project.featured %}
+        <span class="featured-badge">⭐ Featured</span>
+        {% endif %}
+    </div>
+    <h1 class="detail-title">{{ project.title }}</h1>
+    <p class="detail-desc">{{ project.description }}</p>
+
+    <div class="detail-actions">
+        {% if project.github %}
+        <a href="{{ project.github }}" target="_blank" class="btn-primary">GitHub →</a>
+        {% endif %}
+        {% if project.demo %}
+        <a href="{{ project.demo }}" target="_blank" class="btn-ghost">Live Demo →</a>
+        {% endif %}
+        <a href="{{ url_for('edit_project', project_id=project.id) }}" class="btn-ghost">Edit ✏️</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="detail-grid">
+        <div class="detail-main">
+            <div class="detail-block">
+                <h2 class="block-title">Tech Stack</h2>
+                <div class="tech-stack">
+                    {% for tech in project.tech %}
+                    <span class="tech-tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if project.accuracy %}
+            <div class="detail-block">
+                <h2 class="block-title">Performance</h2>
+                <div class="accuracy-display">
+                    <div class="acc-circle">
+                        <span class="acc-big">{{ project.accuracy }}</span>
+                        <span class="acc-sub">Accuracy</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="detail-sidebar">
+            <div class="sidebar-block">
+                <h3>Project Info</h3>
+                <div class="info-row">
+                    <span class="info-label">Category</span>
+                    <span class="info-value">{{ project.category }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">{{ project.date }}</span>
+                </div>
+                {% if project.accuracy %}
+                <div class="info-row">
+                    <span class="info-label">Accuracy</span>
+                    <span class="info-value accent">{{ project.accuracy }}</span>
+                </div>
+                {% endif %}
+                <div class="info-row">
+                    <span class="info-label">Featured</span>
+                    <span class="info-value">{{ "Yes" if project.featured else "No" }}</span>
+                </div>
+            </div>
+
+            <div class="danger-zone">
+                <h3>Danger Zone</h3>
+                <form method="POST" action="{{ url_for('delete_project', project_id=project.id) }}" onsubmit="return confirm('Delete this project permanently?')">
+                    <button type="submit" class="btn-danger">Delete Project</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

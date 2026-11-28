@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Projects — NeuralForge{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <span class="section-tag">ALL PROJECTS</span>
+    <h1 class="page-title">ML Projects</h1>
+    <p class="page-sub">Filter by domain or browse everything.</p>
+</section>
+
+<section class="section">
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        {% for cat in categories %}
+        <a href="{{ url_for('projects', category=cat) }}"
+           class="filter-btn {% if cat == active_category %}active{% endif %}">
+            {{ cat }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+        {% for project in projects %}
+        <div class="proj-card">
+            <div class="proj-card-top">
+                <span class="proj-icon">{{ project.icon }}</span>
+                <div class="proj-card-actions">
+                    <a href="{{ url_for('edit_project', project_id=project.id) }}" class="action-btn edit-btn" title="Edit">✏️</a>
+                    <form method="POST" action="{{ url_for('delete_project', project_id=project.id) }}" style="display:inline" onsubmit="return confirm('Delete this project?')">
+                        <button type="submit" class="action-btn del-btn" title="Delete">🗑️</button>
+                    </form>
+                </div>
+            </div>
+            <span class="proj-category">{{ project.category }}</span>
+            <h3 class="proj-title">{{ project.title }}</h3>
+            <p class="proj-desc">{{ project.description[:100] }}...</p>
+            <div class="proj-tech">
+                {% for tech in project.tech %}
+                <span class="tech-pill">{{ tech }}</span>
+                {% endfor %}
+            </div>
+            <div class="proj-footer">
+                {% if project.accuracy %}
+                <span class="proj-accuracy">✓ {{ project.accuracy }}</span>
+                {% endif %}
+                <div class="proj-links">
+                    {% if project.github %}
+                    <a href="{{ project.github }}" target="_blank" class="link-btn">GitHub</a>
+                    {% endif %}
+                    {% if project.demo %}
+                    <a href="{{ project.demo }}" target="_blank" class="link-btn demo">Demo</a>
+                    {% endif %}
+                    <a href="{{ url_for('project_detail', project_id=project.id) }}" class="link-btn primary">View →</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state full-width">
+            <span class="empty-icon">🔬</span>
+            <h3>No projects in this category</h3>
+            <a href="{{ url_for('add_project') }}" class="btn-primary">Add Project</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
